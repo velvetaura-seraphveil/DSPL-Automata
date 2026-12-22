@@ -86,7 +86,7 @@ uvicorn app.main:app --reload
 
 Open: **http://127.0.0.1:8000**
 
-> Alternatively, run `./run.sh` on Linux/macOS or `run.bat` on Windows.
+
 
 ---
 
