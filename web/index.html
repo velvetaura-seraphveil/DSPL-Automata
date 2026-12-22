@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSPL · Automata Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ══════════════ TOP BAR ══════════════ -->
+<div class="topbar">
+  <a class="brand" href="#home" data-view="home">
+    <span class="brandmark">δ</span>
+    <span>DSPL <small>AUTOMATA LAB</small></span>
+  </a>
+  <nav id="mainNav">
+    <a href="#home" data-view="home" class="nav-link active">Home</a>
+    <a href="#lab"  data-view="lab"  class="nav-link">The Lab</a>
+    <a href="#learn" data-view="learn" class="nav-link">Learn DSPL</a>
+    <a href="#docs" data-view="docs" class="nav-link">Documentation</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="status"><i></i> SYSTEM READY</span>
+    <button id="navToggle" class="nav-toggle" aria-label="Menu">☰</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════════════
+     VIEW 1 — HOME
+     ══════════════════════════════════════════════════ -->
+<section id="view-home" class="view active">
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">FORMAL LANGUAGES × DATA SCIENCE</div>
+      <h1>Where data meets<br><em>automata.</em></h1>
+      <p>A visual data laboratory powered by a purpose-built language, finite automata, context-free grammar and stack-based execution traces.</p>
+      <div class="actions">
+        <a class="btn primary" href="#lab" data-view="lab">Enter the lab <b>↗</b></a>
+        <a class="btn ghost" href="#learn" data-view="learn">Learn our language</a>
+      </div>
+      <div class="hero-meta">
+        <span>01 / UPLOAD</span><span>02 / PARSE</span><span>03 / VALIDATE</span><span>04 / TRANSFORM</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-a"></div>
+      <div class="orbit orbit-b"></div>
+      <div class="node n1">q₀</div>
+      <div class="node n2">q₁</div>
+      <div class="node n3">q₂</div>
+      <div class="node n4">q₃</div>
+      <div class="core">δ<br><small>DSPL</small></div>
+      <div class="diagram-label">FINITE STATE MACHINE / LIVE MODEL</div>
+    </div>
+  </div>
+
+  <div class="feature-strip">
+    <div><b>01</b><span>CFG language<br><small>Grammar-driven commands</small></span></div>
+    <div><b>02</b><span>DFA validation<br><small>Pattern recognition</small></span></div>
+    <div><b>03</b><span>PDA trace<br><small>Stack-based parsing view</small></span></div>
+    <div><b>04</b><span>Workflow FSM<br><small>Controlled execution states</small></span></div>
+  </div>
+
+  <div class="home-cta">
+    <div class="home-cta-inner">
+      <div class="eyebrow">READY TO EXPERIMENT?</div>
+      <h2>Walk into the laboratory<span class="accent">.</span></h2>
+      <p>Upload a dataset, write DSPL instructions, and watch the automata run behind the scenes.</p>
+      <div class="actions">
+        <a class="btn primary" href="#lab" data-view="lab">Open the lab <b>↗</b></a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     VIEW 2 — LAB
+     ══════════════════════════════════════════════════ -->
+<section id="view-lab" class="view">
+
+  <div class="view-head">
+    <div>
+      <div class="eyebrow">WORKSPACE / 001</div>
+      <h2>Enter the lab<span class="accent">.</span></h2>
+      <p>Upload a dataset, write DSPL instructions and inspect the automata behind every operation.</p>
+    </div>
+    <div class="live-pill"><i></i> INTERACTIVE ENVIRONMENT</div>
+  </div>
+
+  <div class="lab-shell">
+
+    <!-- LEFT RAIL -->
+    <aside class="lab-rail">
+      <div class="rail-title">WORKSPACE <span class="dot"></span></div>
+      <div class="rail-step active" data-step="1"><b>01</b><span>Dataset upload<small>Source file</small></span></div>
+      <div class="rail-step" data-step="2"><b>02</b><span>Language editor<small>DSPL program</small></span></div>
+      <div class="rail-step" data-step="3"><b>03</b><span>Automata monitor<small>Trace &amp; transitions</small></span></div>
+      <div class="rail-step" data-step="4"><b>04</b><span>Results<small>Data &amp; charts</small></span></div>
+      <div class="rail-step rail-locked" data-step="5" id="railCore" title="Upload a dataset first">
+        <b>05</b><span>Formal core 🔒<small>CFG · DFA · PDA deep dive</small></span>
+      </div>
+      <div class="rail-note">
+        <strong>LAB NOTE</strong>
+        <p>Transformations are gated until the dataset passes the mandatory missing-value and duplicate checks.</p>
+      </div>
+      <div class="rail-meter">
+        <div class="meter-head"><span>PIPELINE</span><b id="pipePct">0%</b></div>
+        <div class="meter-track"><i id="pipeFill"></i></div>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="lab-main">
+
+      <!-- ROW 1 : UPLOAD + EDITOR -->
+      <div class="lab-row two-col">
+        <div class="panel upload-panel">
+          <div class="panel-head">
+            <span class="eyebrow">DATA SOURCE</span>
+            <h3>Upload your dataset</h3>
+            <p>CSV · XLSX · XLS · PARQUET · 30 MB demo limit</p>
+          </div>
+          <div class="upload-drop" id="uploadDrop">
+            <div class="drop-icon">⇪</div>
+            <div class="drop-text">Drop a file here or</div>
+            <label class="upload-btn">Choose file<input id="fileInput" type="file" accept=".csv,.xlsx,.xls,.parquet"></label>
+            <div id="fileName" class="file-name">No dataset selected</div>
+          </div>
+          <div class="upload-meta" id="uploadMeta"></div>
+        </div>
+
+        <div class="panel editor-panel">
+          <div class="panel-head row-between">
+            <div>
+              <span class="eyebrow">DSPL EDITOR</span>
+              <h3>Write your program</h3>
+            </div>
+            <div class="editor-tools">
+              <button id="exampleBtn" class="tiny-btn">Load example</button>
+              <button id="clearBtn" class="tiny-btn">Clear</button>
+            </div>
+          </div>
+          <textarea id="program" spellcheck="false">DATASET employees;
+
+CLEAN {
+    REMOVE_DUPLICATES;
+    HANDLE_MISSING age USING MEDIAN;
+}
+
+TRANSFORM {
+    NORMALIZE salary USING MINMAX;
+}
+
+VISUALIZE {
+    HISTOGRAM salary;
+    BAR department;
+}</textarea>
+          <div class="editor-foot">
+            <span class="mode-dot">● DSPL SYNTAX MODE</span>
+            <button id="runBtn" class="run-btn">▶ Execute program</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="notice" class="notice">Upload a dataset to activate the execution environment.</div>
+
+      <!-- AUTOMATA MONITOR -->
+      <div id="monitor" class="panel monitor-panel hidden">
+        <div class="panel-head row-between">
+          <div>
+            <span class="eyebrow">AUTOMATA MONITOR</span>
+            <h3>Live state &amp; transition view</h3>
+          </div>
+          <div class="monitor-controls">
+            <span class="monitor-live"><i></i> LIVE</span>
+            <button id="monitorToggle" class="tiny-btn">Hide monitor</button>
+          </div>
+        </div>
+        <div class="monitor-grid">
+          <div class="mono-card">
+            <div class="mono-card-head">WORKFLOW FSM <span>δ(state, event)</span></div>
+            <div id="fsmDiagram" class="fsm-diagram"></div>
+            <div id="fsmLegend" class="mono-legend"></div>
+          </div>
+          <div class="mono-card">
+            <div class="mono-card-head">PDA STACK <span>push / pop</span></div>
+            <div id="pdaStack" class="pda-stack"></div>
+            <div class="pda-foot">
+              <span class="pda-state">state: <b id="pdaState">q_scan</b></span>
+              <span class="pda-status" id="pdaStatus">—</span>
+            </div>
+          </div>
+          <div class="mono-card wide">
+            <div class="mono-card-head">DFA MISSING-VALUE RECOGNIZER <span>trie transitions</span></div>
+            <div id="dfaDiagram" class="dfa-diagram"></div>
+            <div class="dfa-probe">
+              <input id="dfaProbeInput" type="text" placeholder="Type a value to test the DFA…" value="N/A">
+              <button id="dfaProbeBtn" class="tiny-btn">Test</button>
+              <span id="dfaProbeResult" class="probe-result">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results" class="results hidden">
+        <div class="result-head">
+          <div>
+            <div class="eyebrow">EXECUTION OUTPUT</div>
+            <h3>Laboratory results</h3>
+          </div>
+          <div class="result-actions">
+            <button id="traceToggle" class="tiny-btn">Hide automata trace</button>
+            <a id="downloadCsv" class="tiny-btn" href="#">Download CSV</a>
+            <a id="downloadXlsx" class="tiny-btn" href="#">Download XLSX</a>
+          </div>
+        </div>
+
+        <div id="stats" class="stats"></div>
+
+        <div class="result-grid">
+          <div class="panel result-card wide">
+            <div class="card-head">WORKFLOW STATE MACHINE <span>FSM</span></div>
+            <div id="workflow" class="workflow"></div>
+          </div>
+          <div class="panel result-card">
+            <div class="card-head">DATA QUALITY <span>DFA</span></div>
+            <div id="quality"></div>
+          </div>
+          <div class="panel result-card">
+            <div class="card-head">EXECUTION LOG <span>EVENTS</span></div>
+            <div id="events" class="event-list"></div>
+          </div>
+        </div>
+
+        <div id="tracePanel" class="panel trace-panel">
+          <div class="trace-tabs">
+            <button class="tab active" data-tab="tokens">Lexer tokens</button>
+            <button class="tab" data-tab="parser">CFG parser</button>
+            <button class="tab" data-tab="pda">PDA stack trace</button>
+            <button class="tab" data-tab="chart">Visualizations</button>
+          </div>
+          <div id="traceContent"></div>
+        </div>
+
+        <div class="panel result-card table-card">
+          <div class="card-head">PROCESSED DATA PREVIEW <span>FIRST 12 ROWS</span></div>
+          <div class="table-wrap"><table id="preview"></table></div>
+        </div>
+      </div>
+
+      <!-- ══════════════ FORMAL CORE PANEL (admin-gated) ══════════════ -->
+      <div id="formalCore" class="panel formal-core hidden">
+
+        <div class="panel-head row-between">
+          <div>
+            <span class="eyebrow">FORMAL CORE · ADMIN ONLY</span>
+            <h3>Grammar, automata and stack — fully exposed</h3>
+          </div>
+          <div class="monitor-controls">
+            <span class="monitor-live"><i></i> DEEP VIEW</span>
+            <button id="coreCloseBtn" class="tiny-btn">Close</button>
+          </div>
+        </div>
+
+        <!-- ── CFG PRODUCTION RULES ── -->
+        <div class="core-block">
+          <div class="core-block-head">
+            <div>
+              <span class="eyebrow">CHAPTER 4 · CONTEXT-FREE GRAMMAR</span>
+              <h4>DSPL CFG production rules</h4>
+            </div>
+            <span class="core-tag">G = (V, Σ, P, S)</span>
+          </div>
+          <div class="core-split">
+            <div class="core-table-wrap">
+              <table class="cfg-table">
+                <thead>
+                  <tr><th>#</th><th>Non-terminal</th><th>Production</th><th>Meaning</th></tr>
+                </thead>
+                <tbody id="cfgTableBody"></tbody>
+              </table>
+            </div>
+            <div class="cfg-meta">
+              <div class="meta-box"><strong>V</strong><span>Non-terminals: Program, Stmt, Clean, Transform, Visualize, Op…</span></div>
+              <div class="meta-box"><strong>Σ</strong><span>Terminals: DATASET, CLEAN, TRANSFORM, VISUALIZE, identifiers, numbers, symbols</span></div>
+              <div class="meta-box"><strong>P</strong><span>Finite set of productions (table on the left)</span></div>
+              <div class="meta-box"><strong>S</strong><span>Start symbol = Program</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CFG DERIVATION TREE ── -->
+        <div class="core-block">
+          <div class="core-block-head">
+            <div>
+              <span class="eyebrow">CHAPTER 5 · DERIVATION</span>
+              <h4>Parse tree for the accepted program</h4>
+            </div>
+            <span class="core-tag">Leftmost derivation</span>
+          </div>
+          <div id="cfgTree" class="cfg-tree"></div>
+        </div>
+
+        <!-- ── DFA MISSING-VALUE RECOGNIZER ── -->
+        <div class="core-block">
+          <div class="core-block-head">
+            <div>
+              <span class="eyebrow">CHAPTER 8 · DFA</span>
+              <h4>Missing-value recognizer — state diagram &amp; step trace</h4>
+            </div>
+            <span class="core-tag">Trie DFA</span>
+          </div>
+
+          <div class="dfa-layout">
+            <div class="dfa-canvas" id="dfaCanvas"></div>
+            <div class="dfa-side">
+              <div class="dfa-probe formal-probe">
+                <input id="coreDfaInput" type="text" placeholder="Type a value…" value="N/A">
+                <button id="coreDfaRun" class="tiny-btn">Animate</button>
+                <button id="coreDfaReset" class="tiny-btn">Reset</button>
+              </div>
+              <div id="coreDfaTrace" class="dfa-trace"></div>
+              <div class="dfa-table-wrap">
+                <table class="dfa-table">
+                  <thead><tr><th>State</th><th>On 'n'</th><th>On 'a'</th><th>On '/'</th><th>Accepting</th></tr></thead>
+                  <tbody id="dfaTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PDA STACK ANIMATION ── -->
+        <div class="core-block">
+          <div class="core-block-head">
+            <div>
+              <span class="eyebrow">CHAPTER 7 · PDA</span>
+              <h4>Stack trace — step through the parse</h4>
+            </div>
+            <div class="pda-controls">
+              <button id="pdaPrev" class="tiny-btn">◀ Prev</button>
+              <span id="pdaStepLabel" class="pda-step-label">Step 0 / 0</span>
+              <button id="pdaNext" class="tiny-btn">Next ▶</button>
+              <button id="pdaPlay" class="tiny-btn">▶ Play</button>
+              <button id="pdaRestart" class="tiny-btn">↺ Restart</button>
+            </div>
+          </div>
+
+          <div class="pda-layout">
+            <div class="pda-canvas">
+              <div class="pda-machine">
+                <div class="pda-state-big" id="pdaBigState">q_start</div>
+                <div class="pda-arrow-down">▼</div>
+                <div class="pda-stack-visual" id="pdaStackVisual"></div>
+                <div class="pda-stack-floor">── floor ──</div>
+              </div>
+            </div>
+            <div class="pda-side">
+              <div class="pda-info">
+                <div class="pda-info-row"><span>Input</span><b id="pdaInputSym">—</b></div>
+                <div class="pda-info-row"><span>Action</span><b id="pdaAction">—</b></div>
+                <div class="pda-info-row"><span>Stack before</span><b id="pdaBefore">—</b></div>
+                <div class="pda-info-row"><span>Stack after</span><b id="pdaAfter">—</b></div>
+              </div>
+              <div class="pda-formal">
+                <div class="pda-formal-head">Transition function (sample)</div>
+                <pre id="pdaTransitionFormula">δ(q_scan, '{', Z0)   = (q_scan, push '{')
+δ(q_scan, '}', '{')  = (q_scan, pop '{')
+δ(q_scan, EOF, Z0)   = (q_accept, stay)
+δ(q_scan, '}', Z0)   = (q_reject, stay)</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- ══════════════ /FORMAL CORE ══════════════ -->
+
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════════════════
+     VIEW 3 — LEARN (full DSPL documentation)
+     ══════════════════════════════════════════════════ -->
+<section id="view-learn" class="view">
+
+  <div class="docs-hero">
+    <div class="eyebrow">DSPL · LANGUAGE REFERENCE</div>
+    <h2>Learn DSPL<span class="accent">.</span></h2>
+    <p class="docs-hero-lead">
+      <strong>DSPL</strong> (Data Science Processing Language) is a small, purpose-built
+      language for dataset preparation. You write commands describing <em>what</em> should happen
+      to your data — the interpreter translates them into safe Pandas operations. Under the hood,
+      a lexer, a context-free grammar parser, a DFA recognizer, a PDA brace checker and a
+      workflow FSM all work together to make sure every instruction is valid before it runs.
+    </p>
+    <div class="docs-hero-stats">
+      <div><b>3</b><span>block types</span></div>
+      <div><b>13</b><span>operations</span></div>
+      <div><b>39</b><span>CFG rules</span></div>
+      <div><b>4</b><span>automata models</span></div>
+    </div>
+  </div>
+
+  <div class="docs-layout">
+
+    <!-- ── SIDEBAR TOC ── -->
+    <aside class="docs-toc">
+      <div class="toc-title">ON THIS PAGE</div>
+      <a href="#sec-anatomy"   class="toc-link">1. Program anatomy</a>
+      <a href="#sec-dataset"   class="toc-link">2. DATASET declaration</a>
+      <a href="#sec-clean"     class="toc-link">3. CLEAN block</a>
+      <a href="#sec-transform" class="toc-link">4. TRANSFORM block</a>
+      <a href="#sec-visualize" class="toc-link">5. VISUALIZE block</a>
+      <a href="#sec-lexical"   class="toc-link">6. Lexical rules</a>
+      <a href="#sec-grammar"   class="toc-link">7. Grammar reference</a>
+      <a href="#sec-errors"    class="toc-link">8. Common errors</a>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <div class="docs-main">
+
+      <!-- 1. PROGRAM ANATOMY -->
+      <section id="sec-anatomy" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 1</div>
+          <h3>Program anatomy</h3>
+          <p>Every valid DSPL program has the same skeleton. Master this shape first — everything else is a detail inside the curly braces.</p>
+        </div>
+
+        <div class="anatomy-diagram">
+          <div class="anatomy-step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h4>DATASET declaration</h4>
+              <p>Names the data source. Required. Exactly one per program.</p>
+            </div>
+          </div>
+          <div class="anatomy-arrow">→</div>
+          <div class="anatomy-step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h4>One or more blocks</h4>
+              <p>Each block is a <code>{ }</code>-delimited set of operations.</p>
+            </div>
+          </div>
+          <div class="anatomy-arrow">→</div>
+          <div class="anatomy-step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h4>Optional order</h4>
+              <p>Blocks can appear in any order — but <code>CLEAN</code> must come before <code>TRANSFORM</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>anatomy.dspl</span><span class="code-lang">DSPL</span></div>
+<pre>DATASET employees;          <span class="cm">// ① declaration</span>
+
+CLEAN {                     <span class="cm">// ② block 1</span>
+    REMOVE_DUPLICATES;      <span class="cm">//    operation</span>
+}
+
+TRANSFORM {                 <span class="cm">// ③ block 2</span>
+    NORMALIZE salary USING MINMAX;
+}
+
+VISUALIZE {                 <span class="cm">// ④ block 3</span>
+    HISTOGRAM salary;
+}</pre>
+        </div>
+
+        <div class="callout info">
+          <strong>Automata note</strong>
+          <p>This whole file is parsed by a <em>recursive-descent parser</em> that follows a 39-rule Context-Free Grammar. The PDA simulates the nested <code>{ }</code> braces on a stack and rejects unmatched braces before the parser even runs.</p>
+        </div>
+      </section>
+
+      <!-- 2. DATASET DECLARATION -->
+      <section id="sec-dataset" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 2</div>
+          <h3>DATASET declaration</h3>
+          <p>The very first line of every DSPL program. It tells the interpreter which dataset is being processed.</p>
+        </div>
+
+        <div class="syntax-box">
+          <div class="syntax-label">SYNTAX</div>
+          <div class="syntax-code">DATASET <i>identifier</i> ;</div>
+        </div>
+
+        <table class="docs-table">
+          <thead>
+            <tr><th>Part</th><th>Type</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>DATASET</code></td><td>keyword</td><td>Required literal. Must be uppercase.</td></tr>
+            <tr><td><code>identifier</code></td><td>name</td><td>A label for your dataset. Starts with a letter or underscore, followed by letters / digits / underscores.</td></tr>
+            <tr><td><code>;</code></td><td>punctuation</td><td>Statement terminator.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="example-pair">
+          <div class="example-col good">
+            <div class="example-tag">✓ VALID</div>
+<pre>DATASET employees;</pre>
+          </div>
+          <div class="example-col bad">
+            <div class="example-tag">✗ INVALID</div>
+<pre>DATASET 123abc;
+<span class="cm">// identifiers can't start with a digit</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CLEAN BLOCK -->
+      <section id="sec-clean" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 3</div>
+          <h3>CLEAN block</h3>
+          <p>The <strong>CLEAN</strong> block removes duplicates and fills (or drops) missing values. It is the <em>only</em> block allowed to run when the dataset still has quality issues.</p>
+        </div>
+
+        <div class="syntax-box">
+          <div class="syntax-label">SYNTAX</div>
+          <div class="syntax-code">CLEAN { <i>CleanOp</i>* }</div>
+        </div>
+
+        <h4 class="ops-heading">Operations inside CLEAN</h4>
+
+        <!-- REMOVE_DUPLICATES -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">REMOVE_DUPLICATES</div>
+            <div class="op-tag">no arguments</div>
+          </div>
+          <p>Removes every row that is an exact duplicate of an earlier row. Uses Pandas <code>drop_duplicates()</code>.</p>
+          <div class="code-block small">
+<pre>REMOVE_DUPLICATES;</pre>
+          </div>
+          <div class="op-meta">
+            <span><b>Effect</b> row count may decrease</span>
+            <span><b>Column order</b> preserved</span>
+          </div>
+        </div>
+
+        <!-- HANDLE_MISSING -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">HANDLE_MISSING</div>
+            <div class="op-tag">column + strategy</div>
+          </div>
+          <p>Finds every cell in the named column whose text matches the DFA missing-value set (<code>NULL</code>, <code>N/A</code>, <code>nan</code>, empty string, etc.), then applies the chosen strategy.</p>
+
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">HANDLE_MISSING <i>column</i> USING <i>strategy</i> ;</div>
+          </div>
+
+          <table class="docs-table">
+            <thead>
+              <tr><th>Strategy</th><th>What it does</th><th>Requires</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>MEAN</code></td><td>Replaces missing cells with the column's arithmetic mean.</td><td>numeric column</td></tr>
+              <tr><td><code>MEDIAN</code></td><td>Replaces with the middle value — resists outliers better than mean.</td><td>numeric column</td></tr>
+              <tr><td><code>MODE</code></td><td>Replaces with the most frequent value — works for text too.</td><td>any column</td></tr>
+              <tr><td><code>DROP</code></td><td>Removes the entire row if this column is missing.</td><td>any column</td></tr>
+            </tbody>
+          </table>
+
+          <div class="example-pair">
+            <div class="example-col good">
+              <div class="example-tag">✓ VALID</div>
+<pre>HANDLE_MISSING age USING MEDIAN;
+HANDLE_MISSING name USING MODE;</pre>
+            </div>
+            <div class="example-col bad">
+              <div class="example-tag">✗ INVALID</div>
+<pre>HANDLE_MISSING salary USING MEAN;
+<span class="cm">// fails at runtime if salary is text</span>
+HANDLE_MISSING city USING AVERAGE;
+<span class="cm">// AVERAGE is not a valid strategy</span></pre>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <strong>How the DFA is used here</strong>
+            <p>Every cell in the target column is fed character-by-character into the <em>missing-value DFA</em> (a trie of <code>NULL</code>, <code>N/A</code>, <code>nan</code>, <code>none</code>, <code>missing</code>, <code>n.a.</code>, <code>&lt;na&gt;</code>, <code>nil</code>, empty string). If the DFA reaches an accepting state, the cell is counted as missing. This recognition runs before any imputation is applied.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRANSFORM BLOCK -->
+      <section id="sec-transform" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 4</div>
+          <h3>TRANSFORM block</h3>
+          <p>The <strong>TRANSFORM</strong> block modifies column values or the shape of the dataset. It is gated by a quality check: the dataset must have <strong>zero missing cells</strong> and <strong>zero duplicate rows</strong> first — otherwise the workflow FSM blocks the transform.</p>
+        </div>
+
+        <div class="callout warn">
+          <strong>Quality gate</strong>
+          <p>If you try to run a <code>TRANSFORM</code> block on a dirty dataset, the interpreter stops with a message like: <em>"Transformation blocked by FSM: dataset has 33 missing cells and 2 duplicate rows. Run CLEAN first."</em></p>
+        </div>
+
+        <div class="syntax-box">
+          <div class="syntax-label">SYNTAX</div>
+          <div class="syntax-code">TRANSFORM { <i>TransformOp</i>* }</div>
+        </div>
+
+        <h4 class="ops-heading">Operations inside TRANSFORM</h4>
+
+        <!-- NORMALIZE -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">NORMALIZE</div>
+            <div class="op-tag">column + method</div>
+          </div>
+          <p>Rescales a numeric column to a standard range.</p>
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">NORMALIZE <i>column</i> USING <i>method</i> ;</div>
+          </div>
+          <table class="docs-table">
+            <thead>
+              <tr><th>Method</th><th>Formula</th><th>Result range</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>MINMAX</code></td><td>(x − min) / (max − min)</td><td>0 → 1</td></tr>
+              <tr><td><code>STANDARD</code></td><td>(x − mean) / std</td><td>mean 0, std 1</td></tr>
+            </tbody>
+          </table>
+          <div class="code-block small">
+<pre>NORMALIZE salary USING MINMAX;
+NORMALIZE age USING STANDARD;</pre>
+          </div>
+        </div>
+
+        <!-- ENCODE -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">ENCODE</div>
+            <div class="op-tag">column + method</div>
+          </div>
+          <p>Converts a categorical column to numeric form.</p>
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">ENCODE <i>column</i> USING <i>method</i> ;</div>
+          </div>
+          <table class="docs-table">
+            <thead>
+              <tr><th>Method</th><th>What happens</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>LABEL</code></td><td>Each distinct value becomes an integer (0, 1, 2, …). Column stays a single column.</td></tr>
+              <tr><td><code>ONEHOT</code></td><td>Each distinct value becomes its own 0/1 column. The original column is removed.</td></tr>
+            </tbody>
+          </table>
+          <div class="example-pair">
+            <div class="example-col good">
+              <div class="example-tag">✓ VALID</div>
+<pre>ENCODE department USING ONEHOT;
+<span class="cm">// department → department_HR, department_IT, ...</span></pre>
+            </div>
+            <div class="example-col bad">
+              <div class="example-tag">✗ INVALID</div>
+<pre>ENCODE department USING BINARY;
+<span class="cm">// BINARY is not supported</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">FILTER</div>
+            <div class="op-tag">column + comparison + number</div>
+          </div>
+          <p>Keeps only rows where the numeric comparison is true. Non-numeric cells are treated as false.</p>
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">FILTER <i>column</i> <i>comparison</i> <i>number</i> ;</div>
+          </div>
+          <table class="docs-table">
+            <thead>
+              <tr><th>Comparison</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GREATER_THAN</code></td><td>keep rows where column &gt; number</td></tr>
+              <tr><td><code>LESS_THAN</code></td><td>keep rows where column &lt; number</td></tr>
+            </tbody>
+          </table>
+          <div class="code-block small">
+<pre>FILTER salary GREATER_THAN 50000;
+FILTER age LESS_THAN 30;</pre>
+          </div>
+        </div>
+
+        <!-- SELECT -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">SELECT</div>
+            <div class="op-tag">one or more columns</div>
+          </div>
+          <p>Drops every column except the ones you list. Column order matches the order you write them.</p>
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">SELECT <i>col1</i> , <i>col2</i> , … ;</div>
+          </div>
+          <div class="code-block small">
+<pre>SELECT name, salary;
+SELECT name, age, department;</pre>
+          </div>
+          <div class="callout info">
+            <strong>Grammar note</strong>
+            <p>The comma-separated list is parsed by the <code>ColumnTail</code> non-terminal, which recursively accepts <code>, identifier ColumnTail</code> and stops with <code>ε</code> when the next token is <code>;</code>.</p>
+          </div>
+        </div>
+
+        <!-- CREATE -->
+        <div class="op-card">
+          <div class="op-card-head">
+            <div class="op-name">CREATE</div>
+            <div class="op-tag">new column from product</div>
+          </div>
+          <p>Adds a new numeric column as the product of two existing numeric columns.</p>
+          <div class="syntax-box inner">
+            <div class="syntax-label">SYNTAX</div>
+            <div class="syntax-code">CREATE <i>new_col</i> AS <i>col1</i> * <i>col2</i> ;</div>
+          </div>
+          <div class="code-block small">
+<pre>CREATE bonus AS salary * rate;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. VISUALIZE BLOCK -->
+      <section id="sec-visualize" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 5</div>
+          <h3>VISUALIZE block</h3>
+          <p>The <strong>VISUALIZE</strong> block records chart requests. When the program finishes, the interpreter generates chart data (labels, values, points) and renders them in the lab dashboard.</p>
+        </div>
+
+        <div class="syntax-box">
+          <div class="syntax-label">SYNTAX</div>
+          <div class="syntax-code">VISUALIZE { <i>VisualizeOp</i>* }</div>
+        </div>
+
+        <h4 class="ops-heading">Operations inside VISUALIZE</h4>
+
+        <div class="op-grid">
+          <div class="op-mini">
+            <div class="op-mini-head"><b>HISTOGRAM</b><span>numeric</span></div>
+<pre>HISTOGRAM salary;</pre>
+            <p>Bins the numeric column (up to 10 bins) and renders a bar chart of counts.</p>
+          </div>
+          <div class="op-mini">
+            <div class="op-mini-head"><b>BAR</b><span>categorical</span></div>
+<pre>BAR department;</pre>
+            <p>Counts distinct values and shows the top 12 as a horizontal bar chart.</p>
+          </div>
+          <div class="op-mini">
+            <div class="op-mini-head"><b>SCATTER</b><span>two numeric</span></div>
+<pre>SCATTER age VS salary;</pre>
+            <p>Plots up to 150 numeric (x, y) pairs as an SVG scatter plot.</p>
+          </div>
+          <div class="op-mini">
+            <div class="op-mini-head"><b>CORRELATION</b><span>all numeric</span></div>
+<pre>CORRELATION;</pre>
+            <p>Computes a Pearson correlation matrix across every numeric column.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LEXICAL RULES -->
+      <section id="sec-lexical" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 6</div>
+          <h3>Lexical rules</h3>
+          <p>Before parsing, the source is split into <em>tokens</em> by a lexer. These are the token categories the lexer recognises.</p>
+        </div>
+
+        <table class="docs-table">
+          <thead>
+            <tr><th>Token type</th><th>Pattern</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>KEYWORD</code></td><td>one of the reserved words (case-insensitive, stored uppercase)</td><td><code>DATASET</code>, <code>CLEAN</code>, <code>USING</code></td></tr>
+            <tr><td><code>IDENT</code></td><td><code>[A-Za-z_][A-Za-z0-9_]*</code></td><td><code>salary</code>, <code>age</code>, <code>dept_id</code></td></tr>
+            <tr><td><code>NUMBER</code></td><td><code>\d+(\.\d+)?</code></td><td><code>42</code>, <code>3.14</code></td></tr>
+            <tr><td><code>STRING</code></td><td><code>"..."</code> or <code>'...'</code></td><td><code>"hello"</code></td></tr>
+            <tr><td><code>PUNCT</code></td><td><code>{ } ( ) ; , :</code></td><td><code>;</code> ends a statement</td></tr>
+            <tr><td><code>OP</code></td><td><code>≥ ≤ == != &gt; &lt; *</code></td><td><code>*</code> in <code>CREATE</code></td></tr>
+            <tr><td><code>COMMENT</code></td><td><code># … end of line</code></td><td><code># this is ignored</code></td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <strong>Case sensitivity</strong>
+          <p>Keywords are <em>case-insensitive</em> — <code>dataset</code> and <code>DATASET</code> are treated the same. Column identifiers <em>are case-sensitive</em>: <code>Salary</code> and <code>salary</code> refer to different columns. Match the exact header from your CSV.</p>
+        </div>
+      </section>
+
+      <!-- 7. GRAMMAR REFERENCE -->
+      <section id="sec-grammar" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 7</div>
+          <h3>Grammar reference</h3>
+          <p>The full Context-Free Grammar that defines legal DSPL programs. <code>ε</code> means "the empty string" and terminates every repetition.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>dspl.bnf</span><span class="code-lang">BNF</span></div>
+<pre>Program       → DATASET identifier ; Stmt
+
+Stmt          → Block StmtTail
+StmtTail      → Block StmtTail | ε
+
+Block         → Clean | Transform | Visualize
+
+Clean         → CLEAN { CleanOps }
+CleanOps      → CleanOp CleanOps | ε
+CleanOp       → REMOVE_DUPLICATES ;
+CleanOp       → HANDLE_MISSING identifier USING Strategy ;
+Strategy      → MEAN | MEDIAN | MODE | DROP
+
+Transform     → TRANSFORM { TransformOps }
+TransformOps  → TransformOp TransformOps | ε
+TransformOp   → NORMALIZE identifier USING NormMethod ;
+TransformOp   → ENCODE    identifier USING EncMethod ;
+TransformOp   → FILTER    identifier Comp NUMBER ;
+TransformOp   → SELECT    identifier ColumnTail ;
+TransformOp   → CREATE    identifier AS identifier * identifier ;
+NormMethod    → MINMAX | STANDARD
+EncMethod     → LABEL | ONEHOT
+Comp          → GREATER_THAN | LESS_THAN
+ColumnTail    → , identifier ColumnTail | ε
+
+Visualize     → VISUALIZE { VisualizeOps }
+VisualizeOps  → VisualizeOp VisualizeOps | ε
+VisualizeOp   → HISTOGRAM identifier ;
+VisualizeOp   → BAR       identifier ;
+VisualizeOp   → SCATTER   identifier VS identifier ;
+VisualizeOp   → CORRELATION ;</pre>
+        </div>
+
+        <div class="callout info">
+          <strong>Why ε matters</strong>
+          <p>Every repeating list in the grammar ends with an <code>ε</code> rule — that is how the parser knows where a block, a list of statements, or a list of columns <em>stops</em>. The stop token is <code>}</code> inside blocks, <code>;</code> after SELECT columns, and <code>EOF</code> at the end of the file.</p>
+        </div>
+      </section>
+
+      <!-- 8. COMMON ERRORS -->
+      <section id="sec-errors" class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">SECTION 8</div>
+          <h3>Common errors</h3>
+          <p>Every error the interpreter can emit, with the fix.</p>
+        </div>
+
+        <table class="docs-table">
+          <thead>
+            <tr><th>Error message</th><th>Cause</th><th>Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Lexical error: unexpected character</code></td>
+              <td>A character that isn't a valid token</td>
+              <td>Remove the character or wrap text in quotes</td>
+            </tr>
+            <tr>
+              <td><code>Syntax error: expected ';'</code></td>
+              <td>Missing semicolon at end of an operation</td>
+              <td>Add <code>;</code></td>
+            </tr>
+            <tr>
+              <td><code>Syntax error: missing } for CLEAN block</code></td>
+              <td>Unclosed brace</td>
+              <td>Add the matching <code>}</code></td>
+            </tr>
+            <tr>
+              <td><code>Unsupported strategy AVERAGE</code></td>
+              <td>Not one of MEAN / MEDIAN / MODE / DROP</td>
+              <td>Pick a valid strategy</td>
+            </tr>
+            <tr>
+              <td><code>Column 'xyz' does not exist</code></td>
+              <td>Column name doesn't match the CSV header</td>
+              <td>Check spelling and case</td>
+            </tr>
+            <tr>
+              <td><code>Transformation blocked by FSM</code></td>
+              <td>TRANSFORM ran while missing cells or duplicate rows still exist</td>
+              <td>Add a <code>CLEAN { … }</code> block first</td>
+            </tr>
+            <tr>
+              <td><code>Cannot impute x: no non-missing values</code></td>
+              <td>Column is 100% missing, so MEAN / MEDIAN / MODE has nothing to compute</td>
+              <td>Use <code>DROP</code> or remove the column</td>
+            </tr>
+            <tr>
+              <td><code>NORMALIZE requires numeric</code></td>
+              <td>Tried to normalize a text column</td>
+              <td>Encode it first or pick a numeric column</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 9. FULL WORKED EXAMPLE -->
+      <section class="docs-section">
+        <div class="docs-section-head">
+          <div class="eyebrow">FULL EXAMPLE</div>
+          <h3>A complete program</h3>
+          <p>Putting it all together — a real program that cleans, transforms, and visualises a messy employee dataset.</p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head"><span>full_example.dspl</span><span class="code-lang">DSPL</span></div>
+<pre>DATASET employees;
+
+CLEAN {
+    REMOVE_DUPLICATES;
+    HANDLE_MISSING age USING MEDIAN;
+    HANDLE_MISSING department USING MODE;
+}
+
+TRANSFORM {
+    NORMALIZE salary USING MINMAX;
+    ENCODE department USING ONEHOT;
+    FILTER age GREATER_THAN 18;
+    CREATE bonus AS salary * age;
+    SELECT name, age, salary, bonus;
+}
+
+VISUALIZE {
+    HISTOGRAM salary;
+    BAR department;
+    SCATTER age VS salary;
+    CORRELATION;
+}</pre>
+        </div>
+
+        <div class="trace-explainer">
+          <h4>What the interpreter does, step by step</h4>
+          <ol>
+            <li><b>Lexing</b> — the source becomes ~150 tokens (keywords, identifiers, punctuation).</li>
+            <li><b>PDA brace check</b> — the stack pushes on <code>{</code> and pops on <code>}`, confirming every block is balanced. Status: accepted.</li>
+            <li><b>CFG parsing</b> — the recursive-descent parser builds an AST with 3 blocks: CLEAN, TRANSFORM, VISUALIZE.</li>
+            <li><b>DFA profiling</b> — every cell in every column is scanned by the missing-value DFA. Result: 33 missing cells found across 3 columns.</li>
+            <li><b>Workflow FSM</b> — READY → CLEANING → VALIDATING → PASS → VALIDATED → TRANSFORMING → TRANSFORMED → VISUALIZING → COMPLETE.</li>
+            <li><b>Execution</b> — Pandas performs each operation in order; the chart data is generated and returned.</li>
+            <li><b>Results</b> — stats, charts, processed preview, and download links appear in the lab.</li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="learn-cta">
+        <p>Ready to write your own DSPL program?</p>
+        <a class="btn primary" href="#lab" data-view="lab">Open the lab <b>↗</b></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════════════════
+     VIEW 4 — DOCS
+     ══════════════════════════════════════════════════ -->
+<section id="view-docs" class="view">
+  <div class="view-head">
+    <div>
+      <div class="eyebrow">BEHIND THE INTERFACE</div>
+      <h2>Formal concepts,<br>visible execution<span class="accent">.</span></h2>
+      <p>Each theoretical component has a defined role. The trace panel exposes the processing steps instead of hiding them behind a black box.</p>
+    </div>
+  </div>
+
+  <div class="docs-grid">
+    <div class="concept-list">
+      <div><b>CFG</b><span>Defines legal DSPL program structures and statement forms.</span></div>
+      <div><b>DFA</b><span>Recognizes configured missing-value lexemes using deterministic transitions.</span></div>
+      <div><b>PDA</b><span>Shows a stack trace for nested CLEAN, TRANSFORM and VISUALIZE blocks.</span></div>
+      <div><b>FSM</b><span>Controls the workflow and blocks transformations when quality gates fail.</span></div>
+      <div><b>ENGINE</b><span>Pandas executes approved data operations after parsing and validation.</span></div>
+    </div>
+
+    <div class="docs-cta">
+      <p>Want to see these automata running live?</p>
+      <a class="btn primary" href="#lab" data-view="lab">Open the lab <b>↗</b></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brand"><span class="brandmark">δ</span><span>DSPL <small>AUTOMATA LAB</small></span></div>
+  <span>BUILT AT THE INTERSECTION OF THEORY AND PRACTICE</span>
+  <a href="#home" data-view="home">BACK TO TOP ↑</a>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
